@@ -1,18 +1,44 @@
 // ─── Dashboard ───────────────────────────────────────────────────────────────
 // Main home screen: wallet, banking, face enrollment, transactions.
 import { useState } from 'react'
-import { Avatar, IconPay, IconBank, IconFace, IconHistory, IconTrendingDown, IconTrendingUp, StatsCard, Button, Card, SectionTitle } from '../shared/ui'
 import { useApp } from '../shared/AppContext'
-import { formatCurrency, formatDate } from '../shared/payment'
+import { formatCurrency, formatDate, parseAmountToCents } from '../shared/payment'
+import { Avatar, IconPay, IconBank, IconFace, IconHistory, IconTrendingDown, IconTrendingUp, IconCheck, IconLock, IconWarning, StatsCard, Button, Card, SectionTitle, TextInput, Field, Alert, Badge } from '../shared/ui'
 import type { BankAccount } from '../shared/types'
 
 export default function Dashboard() {
-  const { currentProfile, myBanks, myTransactions, hasLinkedFace, setView, logout } = useApp()
+  const { currentProfile, myBanks, myTransactions, hasLinkedFace, setView, logout, chargeProfile } = useApp()
   const [showBanking, setShowBanking] = useState(false)
   const [showFace, setShowFace] = useState(false)
+  const [quickPayAmount, setQuickPayAmount] = useState('')
+  const [quickPayResult, setQuickPayResult] = useState<{ success: boolean; error?: string } | null>(null)
+  
   if (!currentProfile) return null
   const recent = myTransactions.slice(0, 5)
   const setupDone = hasLinkedFace && myBanks.length > 0 && currentProfile.wallet > 0
+
+  const handleQuickPay = () => {
+    if (!hasLinkedFace) {
+      setQuickPayResult({ success: false, error: 'Please link your face first to make payments' })
+      return
+    }
+    const cents = parseAmountToCents(quickPayAmount)
+    if (!cents || cents <= 0) {
+      setQuickPayResult({ success: false, error: 'Enter a valid amount' })
+      return
+    }
+    if (cents > currentProfile.wallet) {
+      setQuickPayResult({ success: false, error: 'Insufficient balance' })
+      return
+    }
+    const result = chargeProfile(currentProfile.id, cents)
+    if (result.ok) {
+      setQuickPayResult({ success: true })
+      setQuickPayAmount('')
+    } else {
+      setQuickPayResult({ success: false, error: result.error })
+    }
+  }
 
   return (
     <div className="space-y-6 fade-in">
@@ -39,6 +65,51 @@ export default function Dashboard() {
           )}
         </div>
       </div>
+
+      {/* ── Quick Pay Section ── */}
+      <Card>
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <IconPay className="h-5 w-5 text-indigo-600" />
+            <h3 className="font-bold text-slate-900">Quick Pay</h3>
+          </div>
+          <span className="text-xs text-slate-500">Pay with face recognition</span>
+        </div>
+        <div className="flex gap-3 items-end">
+          <div className="flex-1">
+            <Field label="Amount">
+              <div className="relative">
+                <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg font-bold text-slate-400">$</span>
+                <TextInput
+                  value={quickPayAmount}
+                  onChange={(e) => setQuickPayAmount(e.target.value)}
+                  inputMode="decimal"
+                  placeholder="0.00"
+                  className="pl-9"
+                />
+              </div>
+            </Field>
+          </div>
+          <Button onClick={handleQuickPay} className="py-3">
+            Pay Now
+          </Button>
+        </div>
+        {quickPayResult && (
+          <div className={`mt-3 p-3 rounded-xl text-sm ${quickPayResult.success ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
+            {quickPayResult.success ? (
+              <div className="flex items-center gap-2">
+                <IconCheck className="h-5 w-5" />
+                Payment successful!
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <IconWarning className="h-5 w-5" />
+                {quickPayResult.error}
+              </div>
+            )}
+          </div>
+        )}
+      </Card>
 
       {/* ── Quick Actions Grid ── */}
       <div className="grid grid-cols-4 gap-3">
@@ -77,7 +148,7 @@ export default function Dashboard() {
       {/* ── Banking Section ── */}
       {showBanking && (
         <div className="animate-fade-in">
-          <SectionTitle title="🏦 Banking" subtitle="Link your bank account to fund your wallet" />
+          <SectionTitle title="Banking" subtitle="Link your bank account to fund your wallet" />
           <Card>
             {myBanks.length === 0 ? (
               <div className="text-center py-8">

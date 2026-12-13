@@ -112,7 +112,10 @@ export default function Pay() {
       <div className="mx-auto max-w-md fade-in">
         <Card className="text-center shadow-lift">
           <div className="mx-auto mb-5 grid h-20 w-20 place-items-center rounded-3xl bg-gradient-to-br from-emerald-400 to-teal-500 text-4xl shadow-md">
-            💸
+            <svg className="text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
           </div>
           <h2 className="text-2xl font-extrabold text-slate-900">Payment done!</h2>
           <p className="mt-2 text-sm text-slate-500">
@@ -147,7 +150,14 @@ export default function Pay() {
     return (
       <div className="mx-auto max-w-md fade-in">
         <Card className="text-center shadow-lift">
-          <div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-3xl bg-amber-100 text-3xl">👥</div>
+          <div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-3xl bg-amber-100">
+            <svg className="h-8 w-8 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
           <h2 className="text-xl font-bold text-slate-900">Multiple people detected</h2>
           <p className="mt-2 text-sm text-slate-500">
             For security, please enter your PIN to confirm payment.
@@ -193,7 +203,13 @@ export default function Pay() {
   if (modelError) return (
     <div className="mx-auto max-w-md fade-in">
       <Card className="text-center shadow-lift">
-        <div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-3xl bg-rose-100 text-3xl">⚠</div>
+        <div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-3xl bg-rose-100">
+          <svg className="h-8 w-8 text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </div>
         <p className="text-lg font-bold text-slate-900">Face models failed to load</p>
         <p className="mt-1 text-sm text-slate-500">{modelError}</p>
         <Button className="mt-5" onClick={retryModels}>Retry</Button>
@@ -203,7 +219,7 @@ export default function Pay() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-4 fade-in">
-      <SectionTitle title="🤳 Pay with your face" subtitle="Look at the camera — your account is identified automatically." />
+      <SectionTitle title="Pay with your face" subtitle="Look at the camera — your account is identified automatically." />
       <div className="grid gap-5 md:grid-cols-2">
         {/* ── Camera column ── */}
         <div className="space-y-3">
@@ -236,13 +252,13 @@ export default function Pay() {
               </div>
             )}
             {status === 'unknown' && (
-              <Badge tone="rose" className="px-4 py-2 text-sm">😕 No matching account found</Badge>
+              <Badge tone="rose" className="px-4 py-2 text-sm">No matching account found</Badge>
             )}
             {status === 'matched' && !isCrowd && (
-              <Badge tone="emerald" className="px-4 py-2 text-sm">✅ Identity verified!</Badge>
+              <Badge tone="emerald" className="px-4 py-2 text-sm">Identity verified!</Badge>
             )}
             {isCrowd && status === 'matched' && (
-              <Badge tone="amber" className="px-4 py-2 text-sm">👥 Crowd detected - PIN required</Badge>
+              <Badge tone="amber" className="px-4 py-2 text-sm">Crowd detected - PIN required</Badge>
             )}
           </div>
           
@@ -316,7 +332,12 @@ export default function Pay() {
             </Card>
           ) : (
             <Card className="h-full flex flex-col items-center justify-center text-center py-12 gap-3">
-              <div className="text-5xl">{isCrowd ? '👥' : '👤'}</div>
+              <div className="h-16 w-16">
+                <svg className="h-16 w-16 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </div>
               <p className="font-bold text-slate-800">
                 {isCrowd ? 'Multiple people detected' : 'Waiting for face scan'}
               </p>

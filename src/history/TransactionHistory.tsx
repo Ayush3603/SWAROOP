@@ -1,5 +1,6 @@
 // ─── Transaction History ──────────────────────────────────────────────────────
 // All payments and top-ups for the logged-in profile, with totals.
+import { IconHistory, IconTrendingDown, IconTrendingUp } from '../shared/ui'
 import { Button, Card, EmptyState, SectionTitle, StatsCard } from '../shared/ui'
 import { useApp } from '../shared/AppContext'
 import { formatCurrency, formatDate } from '../shared/payment'
@@ -10,8 +11,8 @@ export default function TransactionHistory() {
   // Empty state
   if (!myTransactions.length) return (
     <div className="mx-auto max-w-2xl space-y-6 fade-in">
-      <SectionTitle title="🧾 Transaction history" subtitle="Your payments and top-ups." />
-      <EmptyState icon="🧾" title="No transactions yet"
+      <SectionTitle title="Transaction history" subtitle="Your payments and top-ups." />
+      <EmptyState icon={<IconHistory className="h-12 w-12 text-slate-300" />} title="No transactions yet"
         subtitle="Add funds from a bank account, then pay with your face — they'll show up here." />
       <div className="text-center">
         <Button variant="secondary" onClick={() => setView('dashboard')}>← Back to dashboard</Button>
@@ -27,7 +28,7 @@ export default function TransactionHistory() {
   return (
     <div className="mx-auto max-w-3xl space-y-6 fade-in">
       <div className="flex items-center justify-between">
-        <SectionTitle title="🧾 Transaction history" subtitle="Your payments and top-ups." />
+        <SectionTitle title="Transaction history" subtitle="Your payments and top-ups." />
         <Button variant="secondary" onClick={() => setView('dashboard')}>← Dashboard</Button>
       </div>
 
@@ -47,7 +48,7 @@ export default function TransactionHistory() {
                 <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-2xl text-sm font-bold ${
                   t.type === 'payment' ? 'bg-rose-100 text-rose-600' : 'bg-emerald-100 text-emerald-600'
                 }`}>
-                  {t.type === 'payment' ? '↓' : '↑'}
+                  {t.type === 'payment' ? <IconTrendingDown className="h-5 w-5" /> : <IconTrendingUp className="h-5 w-5" />}
                 </div>
                 <div className="min-w-0">
                   <p className="truncate font-semibold text-slate-900">

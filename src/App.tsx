@@ -8,7 +8,7 @@ import Pay        from './pay/Pay'
 import Banking    from './banking/Banking'
 import Profile    from './profile/Profile'
 import TransactionHistory from './history/TransactionHistory'
-import { Logo, Spinner } from './shared/ui'
+import { Logo, Spinner, IconHome, IconPay, IconBank, IconFace, IconHistory, IconUser } from './shared/ui'
 import { formatCurrency } from './shared/payment'
 import type { View } from './shared/types'
 
@@ -16,12 +16,12 @@ function Shell() {
   const { view, setView, currentProfile, modelsReady } = useApp()
   
   const navItems: { id: View; label: string; icon: React.ReactNode }[] = [
-    { id: 'dashboard', label: 'Home', icon: <div className="text-2xl">🏠</div> },
-    { id: 'pay', label: 'Pay', icon: <div className="text-2xl">💳</div> },
-    { id: 'banking', label: 'Bank', icon: <div className="text-2xl">🏦</div> },
-    { id: 'enroll', label: 'Face', icon: <div className="text-2xl">👤</div> },
-    { id: 'history', label: 'History', icon: <div className="text-2xl">📋</div> },
-    { id: 'profile', label: 'Profile', icon: <div className="text-2xl">⚙️</div> },
+    { id: 'dashboard', label: 'Home', icon: <IconHome className="h-6 w-6" /> },
+    { id: 'pay', label: 'Pay', icon: <IconPay className="h-6 w-6" /> },
+    { id: 'banking', label: 'Bank', icon: <IconBank className="h-6 w-6" /> },
+    { id: 'enroll', label: 'Face', icon: <IconFace className="h-6 w-6" /> },
+    { id: 'history', label: 'History', icon: <IconHistory className="h-6 w-6" /> },
+    { id: 'profile', label: 'Profile', icon: <IconUser className="h-6 w-6" /> },
   ]
 
   return (
@@ -39,12 +39,13 @@ function Shell() {
               <button 
                 key={item.id} 
                 onClick={() => setView(item.id)}
-                className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
                   view === item.id
                     ? 'bg-indigo-600 text-white shadow-md'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
+                {item.icon}
                 {item.label}
               </button>
             ))}
@@ -77,7 +78,7 @@ function Shell() {
                 view === item.id ? 'text-indigo-600' : 'text-slate-400'
               }`}
             >
-              <div className="text-2xl">{item.icon}</div>
+              {item.icon}
               <span className="text-[10px] font-semibold">{item.label}</span>
             </button>
           ))}
